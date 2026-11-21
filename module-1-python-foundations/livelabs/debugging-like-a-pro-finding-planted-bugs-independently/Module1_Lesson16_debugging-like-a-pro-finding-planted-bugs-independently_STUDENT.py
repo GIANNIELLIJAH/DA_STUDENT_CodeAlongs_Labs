@@ -35,7 +35,7 @@ class BoardGame:
         self.category = category
 
     def is_available(self):
-        return self.players_available >= 0
+        return self.players_available > 0
 
 
 # ===== 2. The Script, Part 2: The Data =====
@@ -45,7 +45,7 @@ print('----- 2. The Script, Part 2: The Data -----')
 games = [
     BoardGame("Catan", 3, "Strategy"),
     BoardGame("Uno", 0, "Card"),
-    BoardGame("Chess", 2, "strategy"),
+    BoardGame("Chess", 2, "Strategy"),
     BoardGame("Sorry!", 4, "Strategy"),
 ]
 
