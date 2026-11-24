@@ -51,10 +51,15 @@ print("swipes:", len(swipes), "| not members:", not_members)
 print("linear total comparisons:", linear_total)
 
 # Step 2, answer 1:
+<<<<<<< HEAD
 # The search in which swipes there are in the rows of 
 # Linear search requires one row check per position examined until a match or end.
 # Step 2, answer 2:
 #
+=======
+# Linear search requires one row check per position examined until a match or end.
+# Step 2, answer 2:
+>>>>>>> 685a7fbeec5cc325db73be8fbe8ffb16502c1032
 # A swipe with no member may require checks across the entire directory.
 
 
@@ -94,9 +99,15 @@ print("dict pays off at swipe:", pays_off_at)
 print("morning totals | linear:", linear_running, "| dict:", dict_running)
 
 # Step 3, answer 1:
+<<<<<<< HEAD
 # Building the dictionary costs one step for each member directory row.     Prediction: Runs the amount of swipes by adding one to each corresponding member ID.
 # Step 3, answer 2:
 # Each dictionary lookup costs one counted lookup, plus the earlier build cost.    Prediction: The thing that costs the most is the pays at the swipes in which the linear scan runs.
+=======
+# Building the dictionary costs one step for each member directory row.
+# Step 3, answer 2:
+# Each dictionary lookup costs one counted lookup, plus the earlier build cost.
+>>>>>>> 685a7fbeec5cc325db73be8fbe8ffb16502c1032
 # Step 3, answer 3:
 # The dictionary amortizes its build cost once running totals cross over.
 
@@ -125,3 +136,7 @@ print("VERDICT:", verdict)
 # The whole-morning comparison is a ratio of linear work to dictionary work.
 # Step 4, answer 2:
 # The verdict is based on the printed running totals and the pay-off swipe.
+<<<<<<< HEAD
+=======
+
+>>>>>>> 685a7fbeec5cc325db73be8fbe8ffb16502c1032

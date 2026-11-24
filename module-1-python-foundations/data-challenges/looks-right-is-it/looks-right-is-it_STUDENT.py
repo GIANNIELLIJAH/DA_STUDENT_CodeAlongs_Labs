@@ -138,3 +138,7 @@ print(f"TOTAL PAYROLL: ${payroll: 2f}")
 # I fixed weekly hours so that everyone gets paid, I also changed 
 # Step 4, answer 3:
 # changing the less than or equal to provides a wage and adds overtime hours as well. 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 685a7fbeec5cc325db73be8fbe8ffb16502c1032
