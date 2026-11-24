@@ -45,46 +45,41 @@ class LibraryTool:
 
 
 def make_batch(size):
-   
- for i in range(size):
     tools = []
-    tools.append(LibraryTool(f"Tool{i}",random.randint(0,5), random.choice))
-
- 
+    categories = ["hand", "power", "measuring"]
+    for i in range(size):
+        tools.append(
+            LibraryTool(
+                f"Tool{i}",
+                random.randint(0, 5),
+                random.choice(categories),
+            )
+        )
+    return tools
 
 small_batch = make_batch(10)
 medium_batch = make_batch(1000)
 large_batch = make_batch(100000)
 
-print(len(small_batch), 
-    len(medium_batch),
-    len(large_batch))
-   
-pass
-
-
-
+print(len(small_batch), len(medium_batch), len(large_batch))
 
 # ===== Step 2: Write Two Searches Over That Batch - a Linear Scan and a Dict Lookup - and Confirm They Agree =====
 # Same two functions Day 16's lecture wrote over SupplyItem - now over your
 # own class and a much bigger batch.
 
 def find_by_name_linear(batch, name):
-    for tool in tools:
-       if tool.tool_name == name:
-          return tool
-    # TODO: loop over batch, one object at a time
-    # TODO: if the object's name equals name, return the object
-    # TODO: after the loop, return None (nothing matched)
-    pass
+    for tool in batch:
+        if tool.tool_name == name:
+            return tool
+    return None
 
 
 def build_lookup(batch):
-    return {tool.tool_name: tool for tool in tools}
+    return {tool.tool_name: tool for tool in batch}
    
 lookup = build_lookup(large_batch)
-print(find_by_name_linear(large_batch, "Tool 99999").tool_name)
-print(lookup.get(""))
+print(find_by_name_linear(large_batch, "Tool99999").tool_name)
+print(lookup.get("Tool99999").tool_name)
 # TODO: lookup = build_lookup(large_batch)
 # TODO: pick a name you know is in large_batch, like "Tool99999"
 # TODO: print what find_by_name_linear returns for that name
@@ -98,7 +93,14 @@ print(lookup.get(""))
 import time  # Python's built-in module; time.perf_counter() is new
 
 # TODO: predict first: which time grows with size? Write it here:
-# Prediction:
+# Prediction: Linear search time grows with batch size (O(n)); dictionary
+# lookup time stays roughly flat on average (O(1)).
+
+pairs = [
+    (len(small_batch), small_batch),
+    (len(medium_batch), medium_batch),
+    (len(large_batch), large_batch),
+]
 
 for size, batch in pairs:
     lookup = build_lookup(batch)
@@ -119,8 +121,7 @@ for size, batch in pairs:
 # ===== Step 4: Answer Your Manager's Question in One Sentence, in Big-O Terms =====
 
 # Your answer:
-#
-#
+# A linear scan is O(n), while a dictionary lookup is O(1) on average.
 
 # ===== Step 5: Optional Stretch: Ask an AI How to Speed Up Your Linear Scan, Then Make It Prove It =====
 # Stretch work only - beyond the core lab budget. Take it if you finish
@@ -129,8 +130,8 @@ for size, batch in pairs:
 # chatbot fact claim.
 
 # Your answer:
-#
-#
+# Creating a  index once can speed repeated searches compare timings
+# against linear scans to verify the improvement for the intended work load.
 
 # ----- Share Out -----
 # Last 15 minutes, back together as a class. Bring:
